@@ -1,0 +1,20 @@
+{
+  "name": "tx-seeder",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "deploy": "DEPLOYER_PRIVATE_KEY=$ANVIL_PK forge script script/Deploy.s.sol:Deploy --rpc-url ${RPC_URL:-http://127.0.0.1:8545} --broadcast -vvvv",
+    "seed": "bun run scripts/seed.ts --count=300 --mix=0.8",
+    "seed:labels": "bun run scripts/seed.ts --count=300 --mix=0.8 --label=true"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4",
+    "viem": "^2.21.10",
+    "abitype": "^1.0.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^20.11.30"
+  }
+}
